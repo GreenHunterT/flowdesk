@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Status — FlowDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="request-page">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="request-header">
+      <h1 style="font-size:1.5rem;">Request Status</h1>
+      <p>Track the progress of your submitted request.</p>
+      <p class="powered-by">Powered by <a href="index.html">FlowDesk</a></p>
+    </div>
+
+    <!-- Error state -->
+    <div class="hidden" id="status-error">
+      <div class="request-card" style="text-align:center; padding:2rem;">
+        <p class="error-text" id="status-error-msg" style="font-size:1rem;"></p>
+        <a href="index.html" class="btn btn-outline" style="margin-top:1.5rem;">Go to FlowDesk</a>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="hidden" id="status-content">
+
+      <!-- Progress timeline -->
+      <div class="status-card" style="margin-bottom:1.25rem;">
+        <p class="status-section-label">Progress</p>
+        <div class="timeline" id="status-timeline"></div>
+      </div>
+
+      <!-- Request details -->
+      <div class="status-card" style="margin-bottom:1.25rem;">
+        <p class="status-section-label">Your request</p>
+        <div class="status-detail-grid">
+          <div class="status-detail-row">
+            <span class="detail-key">Name</span>
+            <span class="detail-val" id="status-customer-name"></span>
+          </div>
+          <div class="status-detail-row">
+            <span class="detail-key">Category</span>
+            <span class="detail-val" id="status-category"></span>
+          </div>
+          <div class="status-detail-row">
+            <span class="detail-key">Urgency</span>
+            <span id="status-urgency" class="tag"></span>
+          </div>
+          <div class="status-detail-row">
+            <span class="detail-key">Submitted</span>
+            <span class="detail-val" id="status-created"></span>
+          </div>
+          <div class="status-detail-row">
+            <span class="detail-key">Last updated</span>
+            <span class="detail-val" id="status-updated"></span>
+          </div>
+        </div>
+        <div style="margin-top:1rem;">
+          <p class="detail-key" style="margin-bottom:.35rem;">Message</p>
+          <p id="status-message" style="white-space:pre-wrap; color:var(--slate-700); font-size:.9rem;"></p>
+        </div>
+      </div>
+
+      <!-- Owner reply (hidden until reply is present) -->
+      <div class="status-card hidden" id="status-reply-section">
+        <p class="status-section-label">Reply from the business</p>
+        <p id="status-reply-text" style="white-space:pre-wrap; color:var(--slate-700); font-size:.9rem;"></p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initRequestStatusPage);
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowDesk — Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+
+    <!-- Brand -->
+    <div class="auth-brand">
+      <div class="brand-name">FlowDesk</div>
+      <div class="brand-tagline">Request portal for your business</div>
+    </div>
+
+    <!-- Tab row -->
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="login">Sign in</button>
+      <button class="tab-btn" data-tab="signup">Create account</button>
+    </div>
+
+    <!-- Login form -->
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <p class="error-msg" id="login-error"></p>
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:.25rem;">Sign in</button>
+    </form>
+
+    <!-- Signup form -->
+    <form id="signup-form" class="hidden" novalidate>
+      <div class="form-group">
+        <label for="signup-name">Display name</label>
+        <input id="signup-name" type="text" placeholder="Jane Smith" required autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="signup-email">Email</label>
+        <input id="signup-email" type="email" placeholder="you@example.com" required autocomplete="email" />
+        <span class="field-hint">You will need to confirm this email before your first login.</span>
+      </div>
+      <div class="form-group">
+        <label for="signup-password">Password
+          <span class="field-hint">(min 6 characters)</span>
+        </label>
+        <input id="signup-password" type="password" placeholder="••••••••" required autocomplete="new-password" minlength="6" />
+      </div>
+      <p class="error-msg" id="signup-error"></p>
+      <p class="success-msg" id="signup-msg"></p>
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:.25rem;">Create account</button>
+    </form>
+
+    <div class="auth-footer-link">
+      <a href="index.html">Back to homepage</a>
+    </div>
+
+  </div>
+
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initAuthPage);
+  </script>
+</body>
+</html>

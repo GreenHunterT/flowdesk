@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowDesk — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="app-shell">
+
+  <!-- ── Top bar ─────────────────────────────────────────────────────────── -->
+  <header class="topbar">
+    <span class="topbar-brand">FlowDesk</span>
+    <span class="topbar-user" id="user-email"></span>
+    <button class="btn btn-ghost btn-sm" id="logout-btn" style="color:var(--slate-300);">Log out</button>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <h2>My Workflows</h2>
+      <button class="btn btn-primary btn-sm" id="toggle-form-btn">+ New Workflow</button>
+    </div>
+
+    <!-- Create workflow form (hidden by default) -->
+    <div class="create-form-wrap hidden" id="form-wrap">
+      <h3>Create a new workflow</h3>
+      <form id="create-workflow-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="wf-name">Workflow name <span style="color:var(--red-500)">*</span></label>
+            <input id="wf-name" type="text" placeholder="e.g. Design Requests" required />
+          </div>
+          <div class="form-group">
+            <label for="wf-limit">Monthly request limit <span class="field-hint">(planning reference — not enforced)</span></label>
+            <input id="wf-limit" type="number" min="1" max="10000" placeholder="100" value="100" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="wf-desc">Description</label>
+          <input id="wf-desc" type="text" placeholder="What kind of requests will you receive?" />
+        </div>
+        <div class="form-group">
+          <label for="wf-categories">Categories <span class="field-hint">(comma-separated)</span></label>
+          <input id="wf-categories" type="text" placeholder="Logo Design, Banner, Social Media" />
+        </div>
+        <p class="error-msg" id="wf-error"></p>
+        <div style="display:flex; gap:.75rem; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">Create Workflow</button>
+          <button type="button" class="btn btn-outline" id="cancel-form-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Workflow cards -->
+    <div class="workflows-list" id="workflows-list">
+      <p class="loading-text">Loading workflows…</p>
+    </div>
+
+    <!-- Request detail panel (hidden until "View requests" clicked) -->
+    <div class="detail-panel hidden" id="detail-panel">
+      <div class="detail-header">
+        <h3 id="detail-title"></h3>
+        <button class="btn btn-outline btn-sm" id="close-detail-btn">Close</button>
+      </div>
+      <div class="requests-list" id="requests-list"></div>
+    </div>
+
+  </main>
+
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initDashboard();
+
+      // Wire up the inline Cancel button
+      document.getElementById('cancel-form-btn').addEventListener('click', () => {
+        document.getElementById('form-wrap').classList.add('hidden');
+        document.getElementById('toggle-form-btn').textContent = '+ New Workflow';
+      });
+    });
+  </script>
+</body>
+</html>

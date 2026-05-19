@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit a Request — FlowDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="request-page">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="request-header">
+      <h1 id="wf-display-name" style="font-size:1.75rem;"></h1>
+      <p id="wf-display-desc"></p>
+      <p class="powered-by">Powered by <a href="index.html">FlowDesk</a></p>
+    </div>
+
+    <!-- Error state (shown when slug is missing or workflow not found) -->
+    <div class="request-card hidden" id="page-error" style="text-align:center; padding:2rem;">
+      <p class="error-text" style="font-size:1rem;"></p>
+      <a href="index.html" class="btn btn-outline" style="margin-top:1.5rem;">Go to FlowDesk</a>
+    </div>
+
+    <!-- Request form -->
+    <div class="hidden" id="form-section">
+      <div class="request-card">
+        <form id="request-form" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="req-name">Your name <span style="color:var(--red-500)">*</span></label>
+              <input id="req-name" type="text" placeholder="Jane Smith" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="req-email">Email address <span style="color:var(--red-500)">*</span></label>
+              <input id="req-email" type="email" placeholder="jane@example.com" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="req-category">Category <span style="color:var(--red-500)">*</span></label>
+              <select id="req-category" required>
+                <option value="" disabled selected>Select a category</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="req-urgency">Urgency <span style="color:var(--red-500)">*</span></label>
+              <select id="req-urgency" required>
+                <option value="Low">Low — no rush</option>
+                <option value="Medium" selected>Medium — within this week</option>
+                <option value="High">High — urgent</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="req-message">Message <span style="color:var(--red-500)">*</span></label>
+            <textarea id="req-message" placeholder="Describe what you need…" required minlength="10"></textarea>
+          </div>
+
+          <p class="error-msg" id="form-error"></p>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Submit Request</button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirmation state -->
+    <div class="hidden" id="confirm-section">
+      <div class="confirm-card">
+        <div class="confirm-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>Request submitted!</h2>
+        <p>The business owner will review your request and may leave a reply.</p>
+
+        <div class="tracking-box">
+          <p class="tracking-box-label">Track your request status anytime using this link:</p>
+          <a id="confirm-tracking-link" href="#" class="tracking-link" target="_blank"></a>
+          <button id="confirm-copy-btn" class="btn btn-outline btn-sm" style="margin-top:.75rem;">Copy tracking link</button>
+        </div>
+
+        <button class="btn btn-ghost btn-sm" style="margin-top:1.25rem;" onclick="location.reload()">Submit another request</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initRequestPage();
+
+      document.getElementById('confirm-copy-btn').addEventListener('click', (e) => {
+        copyToClipboard(e.currentTarget, 'Copy tracking link');
+      });
+    });
+  </script>
+</body>
+</html>
